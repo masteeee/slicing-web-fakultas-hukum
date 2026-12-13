@@ -10,14 +10,38 @@
         transform: translateY(-6px) scale(1.04);
     }
 
-    @media (max-width: 768px) {
-        .sejarah-main-container .timeline-desktop {
-            height: auto !important;
-            display: flex !important;
+    .sejarah-main-container .milestone-card {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .sejarah-main-container .milestone-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(128, 0, 0, 0.1) !important;
+    }
+
+    @media (max-width: 960px) {
+        .sejarah-main-container .main-content-grid {
             flex-direction: column !important;
-            align-items: center !important;
-            gap: 24px !important;
-            padding: 20px 0 !important;
+            align-items: stretch !important;
+            gap: 32px !important;
+        }
+
+        .sejarah-main-container .timeline-desktop {
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: none !important;
+            height: auto !important;
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 24px 20px !important;
+            padding: 12px 0 !important;
+            order: 2 !important;
+        }
+
+        .sejarah-main-container .desc-content-column {
+            width: 100% !important;
+            flex: none !important;
+            order: 1 !important;
         }
 
         .sejarah-main-container .timeline-line-item {
@@ -28,12 +52,21 @@
             position: relative !important;
             top: auto !important;
             left: auto !important;
-            width: 220px !important;
+            width: 100% !important;
             text-align: center !important;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #f0e1e1;
+            border-radius: 14px;
+            padding: 16px 12px !important;
+            box-shadow: 0 4px 14px rgba(128, 0, 0, 0.05);
         }
 
         .sejarah-main-container .leader-photo {
-            margin: 0 auto 6px auto !important;
+            margin: 0 auto 8px auto !important;
+        }
+
+        .sejarah-main-container .leader-caption {
+            padding-left: 0 !important;
         }
 
         .sejarah-main-container .sejarah-heading-sub,
@@ -41,44 +74,68 @@
             text-align: center !important;
         }
     }
+
+    @media (max-width: 540px) {
+        .sejarah-main-container .top-bar-header {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 12px !important;
+        }
+
+        .sejarah-main-container .logo-wrapper-header {
+            justify-content: flex-start !important;
+        }
+
+        .sejarah-main-container .timeline-desktop {
+            grid-template-columns: 1fr !important;
+            gap: 18px !important;
+        }
+
+        .sejarah-main-container .milestone-grid {
+            grid-template-columns: 1fr !important;
+        }
+    }
 </style>
 
 <div class="sejarah-main-container"
-    style="position: relative; width: 100%; max-width: 100%; margin: 0; padding: clamp(25px, 4vw, 45px) clamp(16px, 4%, 40px); background-color: #ffffff; background-image: url('https://cms.unpam.ac.id/storage/assets/pages/content/nVkG3xAyF5qQTNG80YgQ1Su29sNd2ohX8zACilrL.png'); background-repeat: no-repeat; background-position: center bottom; background-size: cover; box-sizing: border-box; font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #2b2b2b; overflow-x: hidden;">
+    style="position: relative; width: 100%; max-width: 100%; margin: 0; padding: clamp(28px, 4vw, 48px) clamp(16px, 4vw, 40px); background-color: #ffffff; background-image: url('https://cms.unpam.ac.id/storage/assets/pages/content/nVkG3xAyF5qQTNG80YgQ1Su29sNd2ohX8zACilrL.png'); background-repeat: no-repeat; background-position: center bottom; background-size: cover; box-sizing: border-box; font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #2b2b2b; overflow-x: hidden;">
 
-    <!-- Top Bar: Judul Sejarah dan Logo Yayasan / Unpam Sejajar -->
-    <div class="top-bar-header"
-        style="display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; width: 100%; margin-bottom: 10px; box-sizing: border-box;">
+    <!-- Inner Wrapper agar tetap proporsional saat zoom in maupun zoom out -->
+    <div class="sejarah-inner-wrapper" style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box;">
 
-        <!-- KOLOM KIRI: Judul -->
-        <div class="header-sejarah-kiri" style="flex: 1; min-width: 150px; box-sizing: border-box;">
-            <h1
-                style="font-family: 'Geist', sans-serif; font-size: clamp(26px, 4.5vw, 36px); font-weight: 800; margin: 0; letter-spacing: -0.5px; background: linear-gradient(to right, rgb(128,0,0) 0%, rgb(225,60,35) 50%, rgb(246, 73, 46) 100%); color: #ffffff; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: inline-block;">
-                Sejarah
-            </h1>
-        </div>
+        <!-- Top Bar: Judul Sejarah dan Logo Yayasan / Unpam Sejajar -->
+        <div class="top-bar-header"
+            style="display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; width: 100%; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(153, 0, 0, 0.12); box-sizing: border-box;">
 
-        <!-- KOLOM KANAN: Kumpulan Logo -->
-        <div class="header-sejarah-kanan" style="flex: 1; min-width: 200px; box-sizing: border-box;">
-            <div class="logo-wrapper-header"
-                style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; flex-wrap: nowrap;">
-                <img src="https://satu.unpam.ac.id/assets/ysj-logo-AIAnzpNM.png" alt="Logo Yayasan Sasmita Jaya"
-                    style="height: clamp(34px, 5vw, 44px); width: auto; max-width: 45%; object-fit: contain; border: 0; display: block; background: transparent;">
-                <img src="https://satu.unpam.ac.id/assets/unpam-logo-BVyurWhA.png" alt="Logo Universitas Pamulang"
-                    style="height: clamp(34px, 5vw, 44px); width: auto; max-width: 45%; object-fit: contain; border: 0; display: block; background: transparent;">
+            <!-- KOLOM KIRI: Judul -->
+            <div class="header-sejarah-kiri" style="flex: 1 1 auto; min-width: 150px; box-sizing: border-box;">
+                <h1
+                    style="font-family: 'Geist', sans-serif; font-size: clamp(28px, 3.5vw, 38px); font-weight: 800; margin: 0; letter-spacing: -0.5px; background: linear-gradient(to right, rgb(128,0,0) 0%, rgb(225,60,35) 50%, rgb(246, 73, 46) 100%); color: #ffffff; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: inline-block;">
+                    Sejarah
+                </h1>
+            </div>
+
+            <!-- KOLOM KANAN: Kumpulan Logo -->
+            <div class="header-sejarah-kanan" style="flex: 0 0 auto; box-sizing: border-box;">
+                <div class="logo-wrapper-header"
+                    style="display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 14px; flex-wrap: nowrap;">
+                    <img src="https://satu.unpam.ac.id/assets/ysj-logo-AIAnzpNM.png" alt="Logo Yayasan Sasmita Jaya"
+                        style="height: clamp(34px, 4vw, 44px); width: auto; object-fit: contain; border: 0; display: block; background: transparent;">
+                    <img src="https://satu.unpam.ac.id/assets/unpam-logo-BVyurWhA.png" alt="Logo Universitas Pamulang"
+                        style="height: clamp(34px, 4vw, 44px); width: auto; object-fit: contain; border: 0; display: block; background: transparent;">
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- Container Grid -->
-    <div class="main-content-grid"
-        style="display: flex; flex-direction: row; flex-wrap: wrap; align-items: flex-start; justify-content: flex-start; gap: clamp(25px, 4vw, 45px); width: 100%; box-sizing: border-box;">
+        <!-- Container Grid -->
+        <div class="main-content-grid"
+            style="display: flex; flex-direction: row; flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; gap: clamp(28px, 3.5vw, 48px); width: 100%; box-sizing: border-box;">
 
-        <!-- ==========================================================
-             KOLOM KIRI: TIMELINE KEPEMIMPINAN (100% DIV INLINE CSS)
-             ========================================================== -->
-        <div class="timeline-column timeline-desktop"
-            style="position: relative; flex: 1 1 320px; min-width: 310px; max-width: 390px; height: 970px; margin: 0 auto; box-sizing: border-box;">
+            <!-- ==========================================================
+                 KOLOM KIRI: TIMELINE KEPEMIMPINAN (100% DIV INLINE CSS)
+                 ========================================================== -->
+            <div class="timeline-column timeline-desktop"
+                style="position: relative; flex: 0 0 365px; width: 365px; height: 940px; margin: 0; box-sizing: border-box;">
 
             <!-- LENGKUNGAN 1: Dari Titik 1 ke Titik 2 -->
             <div class="timeline-line-item"
@@ -213,84 +270,107 @@
         </div>
 
 
-        <!-- ==========================================================
-             KOLOM KANAN: KONTEN NARASI SEJARAH
-             ========================================================== -->
-        <div class="desc-content-column"
-            style="position: relative; flex: 1.15 1 280px; min-width: 280px; box-sizing: border-box;">
+            <!-- ==========================================================
+                 KOLOM KANAN: KONTEN NARASI SEJARAH
+                 ========================================================== -->
+            <div class="desc-content-column"
+                style="position: relative; flex: 1 1 0; min-width: 0; box-sizing: border-box;">
 
-            <div class="desc-inner-card" style="width: 100%; box-sizing: border-box;">
-                <!-- Sub-heading & Heading -->
-                <div class="sejarah-heading-sub" style="margin: 0 0 4px 0; line-height: 1.2; text-align: right;">
-                    <span
-                        style="font-family: 'Geist', sans-serif; font-size: clamp(18px, 2.5vw, 34px); font-weight: 400; background: linear-gradient(to right, rgb(128,0,0) 15%, rgb(225,60,35) 50%, rgb(246, 73, 46) 70%, rgb(128,0,0) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: inline-block;">
-                        Sejarah Berdirinya
-                    </span>
+                <div class="desc-inner-card" style="width: 100%; box-sizing: border-box;">
+                    <!-- Sub-heading & Heading -->
+                    <div class="sejarah-heading-sub" style="margin: 0 0 4px 0; line-height: 1.2; text-align: right;">
+                        <span
+                            style="font-family: 'Geist', sans-serif; font-size: clamp(20px, 2.2vw, 30px); font-weight: 400; background: linear-gradient(to right, rgb(128,0,0) 15%, rgb(225,60,35) 50%, rgb(246, 73, 46) 70%, rgb(128,0,0) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: inline-block;">
+                            Sejarah Berdirinya
+                        </span>
+                    </div>
+                    <div class="sejarah-heading-title"
+                        style="margin: 0 0 22px 0; line-height: 1.15; letter-spacing: -0.5px; text-align: right;">
+                        <span
+                            style="font-family: 'Geist', sans-serif; font-size: clamp(30px, 3.6vw, 48px); font-weight: 700; background: linear-gradient(to right, rgb(128,0,0) 15%, rgb(225,60,35) 50%, rgb(246, 73, 46) 70%, rgb(128,0,0) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: inline-block;">
+                            Fakultas Hukum
+                        </span>
+                    </div>
+
+                    <!-- Teks Sejarah dalam Kartu Rapi -->
+                    <div
+                        style="background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(153, 0, 0, 0.12); border-radius: 14px; padding: clamp(18px, 2.5vw, 28px); box-shadow: 0 6px 24px rgba(128, 0, 0, 0.05); margin-bottom: 22px; box-sizing: border-box;">
+                        <p
+                            style="font-family: 'Geist', sans-serif; font-size: 14.5px; line-height: 1.78; color: #7a1111; text-align: justify; margin: 0 0 14px 0;">
+                            Pamulang didirikan oleh Yayasan Prima Jaya pada tahun 2000 dan setelah itu beralih pengelolaannya
+                            oleh Yayasan Sasmita Jaya tahun 2004 yang dipimpin oleh Dr. (H.C) Drs. H. Darsono.
+                        </p>
+
+                        <p
+                            style="font-family: 'Geist', sans-serif; font-size: 14.5px; line-height: 1.78; color: #7a1111; text-align: justify; margin: 0 0 14px 0;">
+                            Dibawah naungan Yayasan Sasmita Jaya dan seiring berjalannya waktu, Universitas Pamulang terus
+                            berkembang dengan berbagai kemajuan, dari mahasiswa hanya satu orang per kelas dan hanya memiliki
+                            satu kampus yang relatif kecil, kendati demikian saat ini jumlahnya sudah hampir mencapai angka
+                            100.000 mahasiswa dengan kapasitas kampus yang berada di 4 titik, atau kita kenal dengan kampus pusat
+                            (kampus satu) yang berada di jalan Surya Kencana, kampus dua di Viktor, kampus tiga di Witanaharja
+                            dan kampus 4 PSDKU di kota Serang.
+                        </p>
+
+                        <p
+                            style="font-family: 'Geist', sans-serif; font-size: 14.5px; line-height: 1.78; color: #7a1111; text-align: justify; margin: 0 0 14px 0;">
+                            Kemajuan yang dicapai Universitas Pamulang tentu tidak bisa dilepaskan dari andil Ketua Yayasan
+                            Sasmita Jaya. Kita tahu, tujuan dari Yayasan Sasmita Jaya adalah mewujudkan suatu sarana pendidikan
+                            yang murah dan terjangkau oleh seluruh lapisan masyarakat dengan mengedepankan kualitas pendidikan yang
+                            unggul.
+                        </p>
+
+                        <p
+                            style="font-family: 'Geist', sans-serif; font-size: 14.5px; line-height: 1.78; color: #7a1111; text-align: justify; margin: 0;">
+                            Di Program Studi S-1 Ilmu Hukum sendiri awal berdiri dengan <strong
+                                style="font-family: 'Geist', sans-serif; color: #800000;">SK
+                                Menteri Pendidikan Nasional RI No.136/D/O/2001</strong> Tentang Pemberian Izin Penyelenggaraan
+                            Program-Program Studi dan Pendirian Universitas Pamulang di Tangerang yang Diselenggarakan Oleh
+                            Yayasan Prima Jaya di Tangerang. Saat itu berdiri 10
+                            Program Studi dan Ilmu Hukum menjadi salah satu di antaranya.
+                        </p>
+                    </div>
+
+                    <!-- Tonggak Sejarah (Mengisi & Menyeimbangkan Kolom Kanan) -->
+                    <div class="milestone-grid"
+                        style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; box-sizing: border-box;">
+                        <div class="milestone-card"
+                            style="background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(153, 0, 0, 0.14); border-left: 4px solid #990000; border-radius: 10px; padding: 14px 16px; box-shadow: 0 3px 12px rgba(128, 0, 0, 0.04); box-sizing: border-box;">
+                            <div style="font-size: 18px; font-weight: 800; color: #990000; line-height: 1.2;">2000</div>
+                            <div style="font-size: 12.5px; color: #5c1a1a; margin-top: 4px; line-height: 1.45;">Didirikan oleh Yayasan Prima Jaya di Tangerang</div>
+                        </div>
+                        <div class="milestone-card"
+                            style="background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(153, 0, 0, 0.14); border-left: 4px solid #990000; border-radius: 10px; padding: 14px 16px; box-shadow: 0 3px 12px rgba(128, 0, 0, 0.04); box-sizing: border-box;">
+                            <div style="font-size: 18px; font-weight: 800; color: #990000; line-height: 1.2;">2001</div>
+                            <div style="font-size: 12.5px; color: #5c1a1a; margin-top: 4px; line-height: 1.45;">Izin Prodi S-1 Ilmu Hukum (SK Mendiknas RI No.136/D/O/2001)</div>
+                        </div>
+                        <div class="milestone-card"
+                            style="background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(153, 0, 0, 0.14); border-left: 4px solid #990000; border-radius: 10px; padding: 14px 16px; box-shadow: 0 3px 12px rgba(128, 0, 0, 0.04); box-sizing: border-box;">
+                            <div style="font-size: 18px; font-weight: 800; color: #990000; line-height: 1.2;">2004</div>
+                            <div style="font-size: 12.5px; color: #5c1a1a; margin-top: 4px; line-height: 1.45;">Alih kelola Yayasan Sasmita Jaya (Dr. (H.C) Drs. H. Darsono)</div>
+                        </div>
+                        <div class="milestone-card"
+                            style="background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(153, 0, 0, 0.14); border-left: 4px solid #990000; border-radius: 10px; padding: 14px 16px; box-shadow: 0 3px 12px rgba(128, 0, 0, 0.04); box-sizing: border-box;">
+                            <div style="font-size: 18px; font-weight: 800; color: #990000; line-height: 1.2;">4 Kampus</div>
+                            <div style="font-size: 12.5px; color: #5c1a1a; margin-top: 4px; line-height: 1.45;">Surya Kencana, Viktor, Witanaharja &amp; PSDKU Serang</div>
+                        </div>
+                    </div>
+
+                    <!-- Galeri Dokumentasi Sejarah di dalam Kolom Kanan agar seimbang dengan tinggi Timeline -->
+                    <div class="sejarah-bottom-gallery" style="width: 100%; box-sizing: border-box;">
+                        <div
+                            style="width: 100%; background: #ffffff; border: 1px solid #e5d8d8; border-bottom: 4px solid #990000; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); box-sizing: border-box;">
+                            <img src="https://lh3.googleusercontent.com/d/1jhmnmrW0GgtV2APboXLEWA7RXEObclWG"
+                                alt="Dokumentasi Sejarah Universitas Pamulang"
+                                style="width: 100%; height: auto; display: block; object-fit: cover; margin: 0; border: 0;"
+                                loading="lazy">
+                        </div>
+                    </div>
+
                 </div>
-                <div class="sejarah-heading-title"
-                    style="margin: 0 0 22px 0; line-height: 1.15; letter-spacing: -0.5px; text-align: right;">
-                    <span
-                        style="font-family: 'Geist', sans-serif; font-size: clamp(26px, 3.8vw, 54px); font-weight: 600; background: linear-gradient(to right, rgb(128,0,0) 15%, rgb(225,60,35) 50%, rgb(246, 73, 46) 70%, rgb(128,0,0) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: inline-block;">
-                        Fakultas Hukum
-                    </span>
-                </div>
-
-                <!-- Teks Sejarah -->
-                <p
-                    style="font-family: 'Geist', sans-serif; font-size: clamp(13px, 1.8vw, 14px); line-height: 1.72; color: #990000; text-align: justify; margin: 0 0 16px 0;">
-                    Pamulang didirikan oleh Yayasan Prima Jaya pada tahun 2000 dan setelah itu beralih pengelolaannya
-                    oleh Yayasan Sasmita Jaya tahun 2004 yang dipimpin oleh Dr. (H.C) Drs. H. Darsono.
-                </p>
-
-                <p
-                    style="font-family: 'Geist', sans-serif; font-size: clamp(13px, 1.8vw, 14px); line-height: 1.72; color: #990000; text-align: justify; margin: 0 0 16px 0;">
-                    Dibawah naungan Yayasan Sasmita Jaya dan seiring berjalannya waktu, Universitas Pamulang terus
-                    berkembang dengan berbagai kemajuan, dari mahasiswa hanya satu orang per kelas dan hanya memiliki
-                    satu kampus yang relatif kecil, kendati demikian saat ini jumlahnya sudah hampir mencapai angka
-                    100.000
-                    mahasiswa dengan kapasitas kampus yang berada di 4 titik, atau kita kenal dengan kampus pusat
-                    (kampus satu) yang berada di jalan Surya Kencana, kampus dua di Viktor, kampus tiga di Witanaharja
-                    dan
-                    kampus 4 PSDKU di kota Serang.
-                </p>
-
-                <p
-                    style="font-family: 'Geist', sans-serif; font-size: clamp(13px, 1.8vw, 14px); line-height: 1.72; color: #990000; text-align: justify; margin: 0 0 16px 0;">
-                    Kemajuan yang dicapai Universitas Pamulang tentu tidak bisa dilepaskan dari andil Ketua Yayasan
-                    Sasmita Jaya. Kita tahu, tujuan dari Yayasan Sasmita Jaya adalah mewujudkan suatu sarana pendidikan
-                    yang
-                    murah dan terjangkau oleh seluruh lapisan masyarakat dengan mengedepankan kualitas pendidikan yang
-                    unggul.
-                </p>
-
-                <p
-                    style="font-family: 'Geist', sans-serif; font-size: clamp(13px, 1.8vw, 14px); line-height: 1.72; color: #990000; text-align: justify; margin: 0 0 24px 0;">
-                    Di Program Studi S-1 Ilmu Hukum sendiri awal berdiri dengan <strong
-                        style="font-family: 'Geist', sans-serif; color: #990000;">SK
-                        Menteri Pendidikan Nasional RI No.136/D/O/2001</strong> Tentang Pemberian Izin Penyelenggaraan
-                    Program-Program Studi dan Pendirian Universitas Pamulang di Tangerang yang Diselenggarakan Oleh
-                    Yayasan Prima Jaya di Tangerang. Saat itu berdiri 10
-                    Program Studi dan Ilmu Hukum menjadi salah satu di antaranya.
-                </p>
-
-
             </div>
+
         </div>
 
-    </div>
-
-    <!-- ==========================================================
-         BAGIAN BAWAH: GALERI FOTO SEJARAH MEMANJANG KE SAMPING
-         ========================================================== -->
-    <div class="sejarah-bottom-gallery"
-        style="width: 100%; margin-top: clamp(24px, 4vw, 36px); box-sizing: border-box;">
-        <div
-            style="width: 100%; background: #ffffff; border: 1px solid #e5d8d8; border-bottom: 4px solid #990000; border-radius: 6px; overflow: hidden; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); box-sizing: border-box;">
-            <img src="https://lh3.googleusercontent.com/d/1jhmnmrW0GgtV2APboXLEWA7RXEObclWG"
-                alt="Dokumentasi Sejarah Universitas Pamulang"
-                style="width: 100%; height: auto; display: block; object-fit: cover; margin: 0; border: 0;"
-                loading="lazy">
-        </div>
     </div>
 
 </div>
